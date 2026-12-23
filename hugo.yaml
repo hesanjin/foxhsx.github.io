@@ -47,8 +47,9 @@ params:
 
     footer:
         since: 2024
-        customText:
+        customText: 测试ICP备000000000号
         deployNotice: "Deployed on GitHub Pages"
+        icp: 陕ICP备2021014688号-1
 
     dateFormat:
         published: 2006-01-02

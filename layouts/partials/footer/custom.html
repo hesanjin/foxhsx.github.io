@@ -1,13 +1,18 @@
 <script src="/vendor/medium-zoom.min.js"></script>
 <script src="{{ "vendor/mermaid.min.js" | relURL }}"></script>
 <style>
-    .article-content pre.mermaid {
-        background: transparent !important;
-        border: none !important;
-        padding: 0 !important;
+    /* 固定用浅色 mermaid 主题 + 白色卡片容器：亮/暗主题下都清晰可读 */
+    html[data-scheme] body .article-content pre.mermaid {
+        background: #ffffff !important;
+        border: 1px solid rgba(0, 0, 0, 0.1) !important;
+        border-radius: 8px !important;
+        padding: 1.2em !important;
         margin: 1.2em 0;
         text-align: center;
         overflow-x: auto;
+    }
+    html[data-scheme="dark"] body .article-content pre.mermaid {
+        border-color: rgba(255, 255, 255, 0.12) !important;
     }
     .article-content pre.mermaid svg {
         max-width: 100%;
@@ -18,24 +23,11 @@
     (function () {
         var blocks = Array.prototype.slice.call(document.querySelectorAll('.article-content pre.mermaid'));
         if (!blocks.length || !window.mermaid) return;
-
-        blocks.forEach(function (b) { b.dataset.src = b.textContent; });
-
-        function render() {
-            var dark = document.documentElement.dataset.scheme === 'dark';
-            blocks.forEach(function (b) {
-                b.removeAttribute('data-processed');
-                b.textContent = b.dataset.src;
-            });
-            window.mermaid.initialize({
-                startOnLoad: false,
-                theme: dark ? 'dark' : 'default',
-                securityLevel: 'loose'
-            });
-            window.mermaid.run({ nodes: blocks });
-        }
-
-        render();
-        window.addEventListener('onColorSchemeChange', render);
+        window.mermaid.initialize({
+            startOnLoad: false,
+            theme: 'default',
+            securityLevel: 'loose'
+        });
+        window.mermaid.run({ nodes: blocks });
     })();
 </script>

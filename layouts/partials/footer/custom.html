@@ -1,0 +1,41 @@
+<script src="/vendor/medium-zoom.min.js"></script>
+<script src="{{ "vendor/mermaid.min.js" | relURL }}"></script>
+<style>
+    .article-content pre.mermaid {
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 1.2em 0;
+        text-align: center;
+        overflow-x: auto;
+    }
+    .article-content pre.mermaid svg {
+        max-width: 100%;
+        height: auto;
+    }
+</style>
+<script>
+    (function () {
+        var blocks = Array.prototype.slice.call(document.querySelectorAll('.article-content pre.mermaid'));
+        if (!blocks.length || !window.mermaid) return;
+
+        blocks.forEach(function (b) { b.dataset.src = b.textContent; });
+
+        function render() {
+            var dark = document.documentElement.dataset.scheme === 'dark';
+            blocks.forEach(function (b) {
+                b.removeAttribute('data-processed');
+                b.textContent = b.dataset.src;
+            });
+            window.mermaid.initialize({
+                startOnLoad: false,
+                theme: dark ? 'dark' : 'default',
+                securityLevel: 'loose'
+            });
+            window.mermaid.run({ nodes: blocks });
+        }
+
+        render();
+        window.addEventListener('onColorSchemeChange', render);
+    })();
+</script>
